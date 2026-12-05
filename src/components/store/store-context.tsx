@@ -12,6 +12,7 @@ import { fetchStoreProfile } from "@/lib/api/store";
 import {
   applyStoreColors,
   defaultStoreProfile,
+  storeThemeCss,
   type StoreProfile,
 } from "@/lib/store-profile";
 
@@ -45,7 +46,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     fetchStoreProfile().then((next) => {
-      if (active) setProfile(next);
+      if (!active) return;
+      applyStoreColors(next);
+      setProfile(next);
     });
     return () => {
       active = false;
@@ -60,7 +63,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [profile, pathname]);
 
   return (
-    <StoreContext.Provider value={profile}>{children}</StoreContext.Provider>
+    <StoreContext.Provider value={profile}>
+      <style>{storeThemeCss(profile)}</style>
+      {children}
+    </StoreContext.Provider>
   );
 }
 

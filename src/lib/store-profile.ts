@@ -89,14 +89,26 @@ const STORE_COLOR_VARS = {
   inkColor: "--color-ink",
 } as const;
 
+function themeColor(profile: StoreProfile, key: keyof typeof STORE_COLOR_VARS) {
+  const value = profile[key];
+  return /^#[0-9A-Fa-f]{6}$/.test(value) ? value : defaultStoreProfile[key];
+}
+
+/** CSS variables for the storefront palette returned by GET /store. */
+export function storeThemeCss(profile: StoreProfile): string {
+  const declarations = (
+    Object.keys(STORE_COLOR_VARS) as (keyof typeof STORE_COLOR_VARS)[]
+  )
+    .map((key) => `${STORE_COLOR_VARS[key]}:${themeColor(profile, key)}`)
+    .join(";");
+  return `:root{${declarations}}`;
+}
+
 export function applyStoreColors(profile: StoreProfile) {
   const root = document.documentElement;
   (Object.keys(STORE_COLOR_VARS) as (keyof typeof STORE_COLOR_VARS)[]).forEach(
     (key) => {
-      const value = profile[key];
-      if (/^#[0-9A-Fa-f]{6}$/.test(value)) {
-        root.style.setProperty(STORE_COLOR_VARS[key], value);
-      }
+      root.style.setProperty(STORE_COLOR_VARS[key], themeColor(profile, key));
     }
   );
 }
