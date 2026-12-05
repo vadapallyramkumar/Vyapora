@@ -35,7 +35,7 @@ const nextConfig = {
     return [
       {
         source: "/v1/:path*",
-        destination: "https://ecomm-api-pue0.onrender.com/v1/:path*",
+        destination: "https://vyapora-api.onrender.com/v1/:path*",
       },
     ];
   },

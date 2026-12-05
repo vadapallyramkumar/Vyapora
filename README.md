@@ -9,7 +9,7 @@ API contract and seed docs: [`docs/`](docs/README.md).
 For local dev, create `.env.local`:
 
 ```
-NEXT_PUBLIC_API_BASE_URL=https://ecomm-api-pue0.onrender.com
+NEXT_PUBLIC_API_BASE_URL=https://vyapora-api.onrender.com
 ```
 
 ## Getting Started
