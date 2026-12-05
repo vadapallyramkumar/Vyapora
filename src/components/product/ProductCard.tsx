@@ -39,7 +39,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       className="group flex flex-col overflow-hidden rounded-xl border border-[#E8D5C4]/80 bg-[#FDF8F5] shadow-[0_4px_16px_-6px_rgba(90,40,50,0.18)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_-10px_rgba(90,40,50,0.28)]"
     >
       <Link href={productPath(product.slug)} className="block">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#F5E6EC]">
+        <div className="relative aspect-[4/5] overflow-hidden bg-blush">
           <Image
             src={assetPath(product.image)}
             alt={product.name}
@@ -48,24 +48,24 @@ export default function ProductCard({ product }: ProductCardProps) {
             className="object-cover transition duration-500 group-hover:scale-[1.04]"
           />
           {badge ? (
-            <span className="absolute left-3 top-3 rounded-md bg-[#7A1B30] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white md:text-[11px]">
+            <span className="absolute left-3 top-3 rounded-md bg-ink px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white md:text-[11px]">
               {badge}
             </span>
           ) : null}
         </div>
 
         <div className="flex flex-col items-center px-3 pt-4 text-center md:px-4 md:pt-5">
-          <h3 className="font-[family-name:var(--font-display)] text-base font-semibold leading-snug text-[#7A1B30] md:text-lg">
+          <h3 className="font-[family-name:var(--font-display)] text-base font-semibold leading-snug text-ink md:text-lg">
             {product.name}
           </h3>
 
           <div className="mt-3 flex w-full items-center gap-2" aria-hidden>
-            <span className="h-px flex-1 bg-[#7A1B30]/35" />
-            <span className="size-1 rotate-45 bg-[#7A1B30]/70" />
-            <span className="h-px flex-1 bg-[#7A1B30]/35" />
+            <span className="h-px flex-1 bg-ink/35" />
+            <span className="size-1 rotate-45 bg-ink/70" />
+            <span className="h-px flex-1 bg-ink/35" />
           </div>
 
-          <p className="mt-3 text-sm text-[#7A1B30]">
+          <p className="mt-3 text-sm text-ink">
             <span className="font-normal">From </span>
             <span className="font-semibold">
               {formatPrice(getFromPrice(product))}
@@ -79,7 +79,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           <button
             type="button"
             onClick={handleAdd}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#7A1B30] bg-white px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#7A1B30] transition hover:bg-[#7A1B30] hover:text-white md:text-[11px]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink bg-white px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink transition hover:bg-ink hover:text-white md:text-[11px]"
           >
             <ShoppingBag className="size-4 shrink-0" />
             Add to bag
@@ -87,7 +87,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         ) : (
           <Link
             href={productPath(product.slug)}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#7A1B30] bg-white px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#7A1B30] transition hover:bg-[#7A1B30] hover:text-white md:text-[11px]"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-ink bg-white px-3 py-2.5 text-[10px] font-semibold uppercase tracking-[0.1em] text-ink transition hover:bg-ink hover:text-white md:text-[11px]"
           >
             <ShoppingBag className="size-4 shrink-0" />
             {inStockVariants.length === 0 ? "View details" : "Select options"}

@@ -21,9 +21,9 @@ export default function CartDrawer() {
     <Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>
       <SheetContent
         side="right"
-        className="w-full gap-0 border-[#E8D0DA] bg-[#FFF8F5] p-0 sm:max-w-md"
+        className="w-full gap-0 border-line bg-cream p-0 sm:max-w-md"
       >
-        <SheetHeader className="border-b border-[#E8D0DA] px-5 py-4">
+        <SheetHeader className="border-b border-line px-5 py-4">
           <SheetTitle className="font-[family-name:var(--font-display)] text-2xl text-gray-900">
             Your bag {count > 0 ? `(${count})` : ""}
           </SheetTitle>
@@ -40,7 +40,7 @@ export default function CartDrawer() {
             <Link
               href="/shop"
               onClick={closeCart}
-              className="mt-5 inline-flex bg-[#A02C68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#8B235A]"
+              className="mt-5 inline-flex bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
             >
               Shop collection
             </Link>
@@ -51,9 +51,9 @@ export default function CartDrawer() {
               <CartLineItems compact onNavigate={closeCart} />
             </div>
 
-            <div className="border-t border-[#E8D0DA] bg-white px-5 py-4">
+            <div className="border-t border-line bg-white px-5 py-4">
               {totals.shipping === 0 ? (
-                <p className="text-xs text-[#A02C68]">
+                <p className="text-xs text-brand">
                   Free shipping unlocked on this order.
                 </p>
               ) : (
@@ -83,14 +83,14 @@ export default function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={closeCart}
-                className="mt-4 inline-flex w-full items-center justify-center bg-[#A02C68] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#8B235A]"
+                className="mt-4 inline-flex w-full items-center justify-center bg-brand px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark"
               >
                 Checkout
               </Link>
               <Link
                 href="/cart"
                 onClick={closeCart}
-                className="mt-2 inline-flex w-full items-center justify-center px-6 py-2 text-sm font-semibold text-[#A02C68] hover:underline"
+                className="mt-2 inline-flex w-full items-center justify-center px-6 py-2 text-sm font-semibold text-brand hover:underline"
               >
                 View bag
               </Link>

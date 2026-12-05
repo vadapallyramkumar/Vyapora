@@ -24,7 +24,7 @@ export default function Collections() {
   if (!loading && categories.length === 0) return null;
 
   return (
-    <section className="bg-[#FFF8F5] py-16 md:py-20">
+    <section className="bg-cream py-16 md:py-20">
       <Container>
         <SectionHeading
           title={profile.collectionsTitle}
@@ -66,8 +66,8 @@ export default function Collections() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="left-2 hidden border-[#A02C68]/30 bg-white/90 md:flex lg:left-4" />
-            <CarouselNext className="right-2 hidden border-[#A02C68]/30 bg-white/90 md:flex lg:right-4" />
+            <CarouselPrevious className="left-2 hidden border-brand/30 bg-white/90 md:flex lg:left-4" />
+            <CarouselNext className="right-2 hidden border-brand/30 bg-white/90 md:flex lg:right-4" />
           </Carousel>
         </div>
       )}
@@ -75,7 +75,7 @@ export default function Collections() {
       <div className="mt-10 flex justify-center">
         <Link
           href="/shop"
-          className="inline-flex border border-[#A02C68] px-8 py-3 text-sm font-semibold text-[#A02C68] transition hover:bg-[#A02C68] hover:text-white"
+          className="inline-flex border border-brand px-8 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
         >
           {profile.collectionsCta}
         </Link>

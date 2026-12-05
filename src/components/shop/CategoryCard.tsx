@@ -37,7 +37,7 @@ export default function CategoryCard({
       href={href}
       className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E8D5C4]/80 bg-[#FDF8F5] shadow-[0_4px_16px_-6px_rgba(90,40,50,0.18)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_-10px_rgba(90,40,50,0.28)]"
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#F5E6EC]">
+      <div className="relative aspect-[4/5] overflow-hidden bg-blush">
         <Image
           src={assetPath(image)}
           alt={label}
@@ -45,13 +45,13 @@ export default function CategoryCard({
           sizes={sizes}
           className="object-cover transition duration-500 group-hover:scale-[1.04]"
         />
-        <span className="absolute left-3 top-3 rounded-md bg-[#7A1B30] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white md:text-[11px]">
+        <span className="absolute left-3 top-3 rounded-md bg-ink px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white md:text-[11px]">
           {badge}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col items-center px-3 pb-5 pt-4 text-center md:px-4 md:pb-6 md:pt-5">
-        <h1 className="font-[family-name:var(--font-display)] text-base font-bold leading-snug text-[#7A1B30] md:text-lg">
+        <h1 className="font-[family-name:var(--font-display)] text-base font-bold leading-snug text-ink md:text-lg">
           {label}
         </h1>
 
@@ -60,7 +60,7 @@ export default function CategoryCard({
             aria-hidden
             className="h-px flex-1 bg-gradient-to-r from-transparent to-[#C4A35A]/80"
           />
-          <span className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[#7A1B30] md:text-[10px]">
+          <span className="text-[8px] font-semibold uppercase tracking-[0.14em] text-ink md:text-[10px]">
             Explore Collection →
           </span>
           <span

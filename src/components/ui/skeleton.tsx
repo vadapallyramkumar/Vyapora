@@ -7,7 +7,7 @@ type SkeletonProps = {
 export function Skeleton({ className }: SkeletonProps) {
   return (
     <div
-      className={cn("animate-pulse rounded-md bg-[#F5E6EC]", className)}
+      className={cn("animate-pulse rounded-md bg-blush", className)}
       aria-hidden
     />
   );

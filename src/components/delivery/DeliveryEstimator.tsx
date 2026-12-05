@@ -195,7 +195,7 @@ export default function DeliveryEstimator({
             type="button"
             disabled={busy}
             onClick={handleCheck}
-            className="shrink-0 border border-[#A02C68] px-4 text-sm font-semibold text-[#A02C68] transition hover:bg-[#FBF0F4] disabled:opacity-60"
+            className="shrink-0 border border-brand px-4 text-sm font-semibold text-brand transition hover:bg-blush-soft disabled:opacity-60"
           >
             {busy ? "…" : "Check"}
           </button>
@@ -221,9 +221,9 @@ export default function DeliveryEstimator({
         ) : null}
 
         {displayResult?.kind === "success" ? (
-          <div className="border border-[#E8D0DA] bg-[#FBF0F4] px-3 py-3">
+          <div className="border border-line bg-blush-soft px-3 py-3">
             {!compact ? (
-              <p className="text-xs font-semibold tracking-wide text-[#A02C68] uppercase">
+              <p className="text-xs font-semibold tracking-wide text-brand uppercase">
                 Estimated delivery
               </p>
             ) : null}

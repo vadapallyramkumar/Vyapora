@@ -15,7 +15,7 @@ export default function BestSellers() {
   if (!loading && items.length === 0) return null;
 
   return (
-    <section className="border-t border-[#E8D0DA]/60 bg-[#FFF8F5] py-16 md:py-20">
+    <section className="border-t border-line/60 bg-cream py-16 md:py-20">
       <Container>
         <SectionHeading
           title={profile.bestSellersTitle}
@@ -48,7 +48,7 @@ export default function BestSellers() {
       <div className="mt-12 flex justify-center">
         <Link
           href="/shop?category=best-sellers"
-          className="inline-flex bg-[#A02C68] px-8 py-3 text-sm font-semibold text-white transition hover:bg-[#8B235A]"
+          className="inline-flex bg-brand px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
         >
           {profile.bestSellersCta}
         </Link>

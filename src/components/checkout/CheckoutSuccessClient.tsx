@@ -33,7 +33,7 @@ export default function CheckoutSuccessClient() {
   return (
     <main className="pb-20 pt-10 md:pt-14">
       <Container className="max-w-2xl">
-        <p className="text-sm font-semibold tracking-wide text-[#A02C68] uppercase">
+        <p className="text-sm font-semibold tracking-wide text-brand uppercase">
           Thank you
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl text-gray-900 md:text-5xl">
@@ -56,8 +56,8 @@ export default function CheckoutSuccessClient() {
             ) : null}
 
             {order.estimatedDelivery?.from && order.estimatedDelivery?.to ? (
-              <div className="mt-6 border border-[#E8D0DA] bg-[#FBF0F4] px-4 py-3">
-                <p className="text-xs font-semibold tracking-wide text-[#A02C68] uppercase">
+              <div className="mt-6 border border-line bg-blush-soft px-4 py-3">
+                <p className="text-xs font-semibold tracking-wide text-brand uppercase">
                   Estimated Delivery
                 </p>
                 <p className="mt-1 text-base font-semibold text-gray-900">
@@ -74,7 +74,7 @@ export default function CheckoutSuccessClient() {
               </div>
             ) : null}
 
-            <ul className="mt-8 divide-y divide-[#E8D0DA] border border-[#E8D0DA] bg-white">
+            <ul className="mt-8 divide-y divide-line border border-line bg-white">
               {order.items.map((item, index) => (
                 <li
                   key={`${item.productName}-${item.size}-${item.color}-${index}`}
@@ -130,7 +130,7 @@ export default function CheckoutSuccessClient() {
 
         <Link
           href="/shop"
-          className="mt-10 inline-flex bg-[#A02C68] px-8 py-3.5 text-sm font-semibold text-white hover:bg-[#8B235A]"
+          className="mt-10 inline-flex bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark"
         >
           Continue shopping
         </Link>

@@ -18,7 +18,7 @@ export default function Header() {
     <>
       <AnnouncementBar />
 
-      <header className="sticky top-0 z-50 border-b border-[#E8D0DA]/80 bg-[#FFF8F5]/95 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-line/80 bg-cream/95 backdrop-blur">
         <Container>
           <div className="flex h-20 items-center justify-between">
             <div className="lg:hidden">
@@ -31,7 +31,7 @@ export default function Header() {
                 priority
                 className="rounded-full object-cover"
               />
-              <span className="hidden font-[family-name:var(--font-display)] text-xl text-[#A02C68] sm:inline">
+              <span className="hidden font-[family-name:var(--font-display)] text-xl text-brand sm:inline">
                 {profile.name}
               </span>
             </Link>
@@ -42,7 +42,7 @@ export default function Header() {
               <Link
                 href="/shop"
                 aria-label="Search shop"
-                className="text-gray-700 transition hover:text-[#A02C68]"
+                className="text-gray-700 transition hover:text-brand"
               >
                 <Search size={20} />
               </Link>

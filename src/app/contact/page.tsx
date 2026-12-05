@@ -25,14 +25,14 @@ export default function ContactPage() {
           shop and paid at checkout.
         </p>
 
-        <div className="mt-10 space-y-6 border-t border-[#E8D0DA] pt-10">
+        <div className="mt-10 space-y-6 border-t border-line pt-10">
           <div>
             <h2 className="text-sm font-semibold tracking-wide text-gray-900 uppercase">
               WhatsApp
             </h2>
             <StoreWhatsAppAnchor
               rest="I'd like to get in touch."
-              className="mt-2 inline-block text-lg text-[#A02C68] hover:underline"
+              className="mt-2 inline-block text-lg text-brand hover:underline"
             >
               <StoreWhatsAppDisplay />
             </StoreWhatsAppAnchor>
@@ -42,20 +42,20 @@ export default function ContactPage() {
             <h2 className="text-sm font-semibold tracking-wide text-gray-900 uppercase">
               Instagram
             </h2>
-            <StoreInstagramLink className="mt-2 inline-block text-lg text-[#A02C68] hover:underline" />
+            <StoreInstagramLink className="mt-2 inline-block text-lg text-brand hover:underline" />
           </div>
 
           <div>
             <h2 className="text-sm font-semibold tracking-wide text-gray-900 uppercase">
               Email
             </h2>
-            <StoreEmailLink className="mt-2 inline-block text-lg text-[#A02C68] hover:underline" />
+            <StoreEmailLink className="mt-2 inline-block text-lg text-brand hover:underline" />
           </div>
         </div>
 
         <StoreWhatsAppAnchor
           rest="I have a question / need help with an order."
-          className="mt-12 inline-flex bg-[#A02C68] px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-[#8B235A]"
+          className="mt-12 inline-flex bg-brand px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
         >
           Message on WhatsApp
         </StoreWhatsAppAnchor>

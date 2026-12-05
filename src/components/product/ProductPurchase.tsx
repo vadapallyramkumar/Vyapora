@@ -26,8 +26,8 @@ type ProductPurchaseProps = {
 const chipBase =
   "px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40";
 const chipIdle =
-  "bg-white text-gray-700 ring-1 ring-[#E8D0DA] hover:text-[#A02C68]";
-const chipActive = "bg-[#A02C68] text-white";
+  "bg-white text-gray-700 ring-1 ring-line hover:text-brand";
+const chipActive = "bg-brand text-white";
 
 export default function ProductPurchase({
   product,
@@ -69,7 +69,7 @@ export default function ProductPurchase({
     <div className="mt-8 space-y-6">
       <div>
         {variant ? (
-          <p className="text-2xl font-medium text-[#A02C68]">
+          <p className="text-2xl font-medium text-brand">
             {variant.compareAt && variant.compareAt > variant.price ? (
               <>
                 <span className="mr-2 text-lg font-normal text-gray-400 line-through">
@@ -160,14 +160,14 @@ export default function ProductPurchase({
             <button
               type="button"
               onClick={addToBag}
-              className="inline-flex bg-[#A02C68] px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-[#8B235A]"
+              className="inline-flex bg-brand px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
               {added ? "Added to bag" : "Add to bag"}
             </button>
             <button
               type="button"
               onClick={buyNow}
-              className="inline-flex border border-[#A02C68] px-8 py-3.5 text-sm font-semibold text-[#A02C68] transition hover:bg-[#A02C68] hover:text-white"
+              className="inline-flex border border-brand px-8 py-3.5 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
             >
               Buy now
             </button>
@@ -179,7 +179,7 @@ export default function ProductPurchase({
         )}
         <Link
           href="/size-chart"
-          className="inline-flex border border-[#E8D0DA] px-8 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-[#A02C68] hover:text-[#A02C68]"
+          className="inline-flex border border-line px-8 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-brand hover:text-brand"
         >
           Size Chart
         </Link>

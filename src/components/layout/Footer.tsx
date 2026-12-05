@@ -32,13 +32,13 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="mt-auto border-t border-[#E8D0DA] bg-[#FBF0F4]">
+    <footer className="mt-auto border-t border-line bg-blush-soft">
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
               <StoreLogo size={56} className="rounded-full object-cover" />
-              <span className="font-[family-name:var(--font-display)] text-2xl text-[#A02C68]">
+              <span className="font-[family-name:var(--font-display)] text-2xl text-brand">
                 {profile.name}
               </span>
             </Link>
@@ -58,7 +58,7 @@ export default function Footer() {
                 <li key={link.href + link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-600 transition hover:text-[#A02C68]"
+                    className="text-sm text-gray-600 transition hover:text-brand"
                   >
                     {link.name}
                   </Link>
@@ -76,7 +76,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-600 transition hover:text-[#A02C68]"
+                    className="text-sm text-gray-600 transition hover:text-brand"
                   >
                     {link.name}
                   </Link>
@@ -91,23 +91,23 @@ export default function Footer() {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-gray-600">
               <li>
-                <StoreWhatsAppAnchor className="transition hover:text-[#A02C68]">
+                <StoreWhatsAppAnchor className="transition hover:text-brand">
                   WhatsApp: {profile.whatsappDisplay}
                 </StoreWhatsAppAnchor>
               </li>
               <li>
-                <StoreInstagramLink className="transition hover:text-[#A02C68]">
+                <StoreInstagramLink className="transition hover:text-brand">
                   Instagram: {profile.instagramHandle}
                 </StoreInstagramLink>
               </li>
               <li>
-                <StoreEmailLink className="transition hover:text-[#A02C68]" />
+                <StoreEmailLink className="transition hover:text-brand" />
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-[#E8D0DA] pt-6 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {new Date().getFullYear()} {profile.name}. All rights reserved.
           </p>

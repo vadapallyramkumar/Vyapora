@@ -14,7 +14,7 @@ export default function ProductBySlug() {
         <Container>
           <p className="py-20 text-center text-gray-600">
             This product is unavailable.{" "}
-            <Link href="/shop" className="underline hover:text-[#A02C68]">
+            <Link href="/shop" className="underline hover:text-brand">
               Back to shop
             </Link>
           </p>

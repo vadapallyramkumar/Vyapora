@@ -35,7 +35,7 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
 
   if (images.length === 1) {
     return (
-      <div className="relative aspect-[3/4] overflow-hidden bg-[#F5E6EC]">
+      <div className="relative aspect-[3/4] overflow-hidden bg-blush">
         <Image
           src={assetPath(images[0])}
           alt={alt}
@@ -59,7 +59,7 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
         <CarouselContent className="-ml-0">
           {images.map((src, i) => (
             <CarouselItem key={src} className="pl-0">
-              <div className="relative aspect-[3/4] overflow-hidden bg-[#F5E6EC]">
+              <div className="relative aspect-[3/4] overflow-hidden bg-blush">
                 <Image
                   src={assetPath(src)}
                   alt={`${alt} — photo ${i + 1}`}
@@ -72,8 +72,8 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="left-3 border-[#A02C68]/30 bg-white/90" />
-        <CarouselNext className="right-3 border-[#A02C68]/30 bg-white/90" />
+        <CarouselPrevious className="left-3 border-brand/30 bg-white/90" />
+        <CarouselNext className="right-3 border-brand/30 bg-white/90" />
       </Carousel>
       <div className="flex justify-center gap-2">
         {images.map((src, i) => (
@@ -84,8 +84,8 @@ export default function ProductGallery({ images, alt }: ProductGalleryProps) {
             onClick={() => api?.scrollTo(i)}
             className={`relative h-14 w-11 overflow-hidden ring-1 transition ${
               index === i
-                ? "ring-[#A02C68]"
-                : "ring-[#E8D0DA] opacity-70 hover:opacity-100"
+                ? "ring-brand"
+                : "ring-line opacity-70 hover:opacity-100"
             }`}
           >
             <Image

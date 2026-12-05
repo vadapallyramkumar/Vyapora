@@ -9,7 +9,11 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import { fetchStoreProfile } from "@/lib/api/store";
-import { defaultStoreProfile, type StoreProfile } from "@/lib/store-profile";
+import {
+  applyStoreColors,
+  defaultStoreProfile,
+  type StoreProfile,
+} from "@/lib/store-profile";
 
 const StoreContext = createContext<StoreProfile>(defaultStoreProfile);
 
@@ -49,6 +53,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    applyStoreColors(profile);
     applyDocumentBrand(profile);
     const id = window.setTimeout(() => applyDocumentBrand(profile), 300);
     return () => window.clearTimeout(id);

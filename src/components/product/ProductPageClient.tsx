@@ -30,7 +30,7 @@ export default function ProductPageClient({ slug }: ProductPageClientProps) {
     <main className="pb-20 pt-10 md:pt-14">
       <Container>
         <nav className="mb-8 text-sm text-gray-500">
-          <Link href="/shop" className="hover:text-[#A02C68]">
+          <Link href="/shop" className="hover:text-brand">
             Shop
           </Link>
           {product.category ? (
@@ -38,7 +38,7 @@ export default function ProductPageClient({ slug }: ProductPageClientProps) {
               <span className="mx-2">/</span>
               <Link
                 href={`/shop?category=${product.category}`}
-                className="hover:text-[#A02C68]"
+                className="hover:text-brand"
               >
                 {categoryName ?? product.category}
               </Link>

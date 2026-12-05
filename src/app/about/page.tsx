@@ -19,7 +19,7 @@ export default function AboutPage() {
     <main className="pb-20 pt-10 md:pt-14">
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="relative aspect-[4/5] overflow-hidden bg-[#F5E6EC]">
+          <div className="relative aspect-[4/5] overflow-hidden bg-blush">
           <video
             src={assetPath("/Insta1.mp4")}
             aria-label="About the brand"
@@ -33,7 +33,7 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <p className="text-sm font-semibold tracking-wide text-[#A02C68] uppercase">
+            <p className="text-sm font-semibold tracking-wide text-brand uppercase">
               Our story
             </p>
             <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl text-gray-900 md:text-5xl">
@@ -60,13 +60,13 @@ export default function AboutPage() {
             <div className="mt-10 flex flex-wrap gap-3">
               <Link
                 href="/shop"
-                className="inline-flex bg-[#A02C68] px-8 py-3.5 text-sm font-semibold text-white hover:bg-[#8B235A]"
+                className="inline-flex bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark"
               >
                 Shop Collection
               </Link>
               <StoreWhatsAppAnchor
                 rest="I'd love to know more about your brand."
-                className="inline-flex border border-[#A02C68] px-8 py-3.5 text-sm font-semibold text-[#A02C68] hover:bg-[#A02C68] hover:text-white"
+                className="inline-flex border border-brand px-8 py-3.5 text-sm font-semibold text-brand hover:bg-brand hover:text-white"
               >
                 Chat with us
               </StoreWhatsAppAnchor>

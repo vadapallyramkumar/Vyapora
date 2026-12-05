@@ -1,7 +1,7 @@
 import type { CheckoutCustomer } from "@/lib/api/orders";
 
 const fieldClass =
-  "h-11 w-full border border-[#E8D0DA] bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-[#A02C68]";
+  "h-11 w-full border border-line bg-white px-3 text-sm text-gray-900 outline-none transition focus:border-brand";
 
 export const checkoutFieldClass = fieldClass;
 

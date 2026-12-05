@@ -29,7 +29,7 @@ export default function PrivacyPolicyPage() {
           </p>
           <p>
             For privacy questions, reach us at{" "}
-            <StoreEmailLink className="text-[#A02C68] hover:underline" /> or
+            <StoreEmailLink className="text-brand hover:underline" /> or
             WhatsApp <StoreWhatsAppDisplay />.
           </p>
         </div>

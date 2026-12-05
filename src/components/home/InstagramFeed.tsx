@@ -70,7 +70,7 @@ export default function InstagramFeed() {
   if (!loading && posts.length === 0) return null;
 
   return (
-    <section className="bg-[#FFF8F5] py-16 md:py-20">
+    <section className="bg-cream py-16 md:py-20">
       <Container>
         <SectionHeading
           title={profile.instagramTitle}
@@ -100,7 +100,7 @@ export default function InstagramFeed() {
                   href={profile.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block aspect-[9/16] overflow-hidden bg-[#F5E6EC] sm:aspect-square"
+                  className="group relative block aspect-[9/16] overflow-hidden bg-blush sm:aspect-square"
                 >
                   <SocialMedia item={post} />
                   <span className="pointer-events-none absolute inset-0 bg-black/0 transition group-hover:bg-black/15" />
@@ -120,7 +120,7 @@ export default function InstagramFeed() {
             href={profile.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex border border-[#A02C68] px-8 py-3 text-sm font-semibold text-[#A02C68] transition hover:bg-[#A02C68] hover:text-white"
+            className="inline-flex border border-brand px-8 py-3 text-sm font-semibold text-brand transition hover:bg-brand hover:text-white"
           >
             {profile.instagramCta}
           </Link>

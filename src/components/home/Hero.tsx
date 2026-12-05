@@ -69,7 +69,7 @@ export default function Hero() {
     return (
       <section className="relative w-full overflow-hidden bg-[#F3E6D8]">
         <Skeleton className="h-[400px] w-full rounded-none bg-[#E8D5C4] md:h-[600px]" />
-        <div className="flex justify-center bg-[#FFF8F5] px-4 py-5 md:hidden">
+        <div className="flex justify-center bg-cream px-4 py-5 md:hidden">
           <Skeleton className="h-12 w-full max-w-xs rounded-md bg-[#E8D5C4]" />
         </div>
       </section>
@@ -90,7 +90,7 @@ export default function Hero() {
       >
         <Link
           href="/shop"
-          className="group relative block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A02C68] focus-visible:ring-offset-2"
+          className="group relative block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
           aria-label={`${profile.name} — Shop collection`}
         >
           {images.length > 1 ? (
@@ -120,7 +120,7 @@ export default function Hero() {
                 aria-current={i === index}
                 onClick={() => setIndex(i)}
                 className={`pointer-events-auto size-2 rounded-full transition ${
-                  i === index ? "bg-[#A02C68]" : "bg-white/70 hover:bg-white"
+                  i === index ? "bg-brand" : "bg-white/70 hover:bg-white"
                 }`}
               />
             ))}
@@ -128,10 +128,10 @@ export default function Hero() {
         ) : null}
       </motion.div>
 
-      <div className="flex justify-center bg-[#FFF8F5] px-4 py-5 md:hidden">
+      <div className="flex justify-center bg-cream px-4 py-5 md:hidden">
         <Link
           href="/shop"
-          className="inline-flex w-full max-w-xs items-center justify-center bg-[#A02C68] px-8 py-3.5 text-sm font-semibold tracking-wide text-white transition hover:bg-[#8B235A]"
+          className="inline-flex w-full max-w-xs items-center justify-center bg-brand px-8 py-3.5 text-sm font-semibold tracking-wide text-white transition hover:bg-brand-dark"
         >
           Shop Collection
         </Link>

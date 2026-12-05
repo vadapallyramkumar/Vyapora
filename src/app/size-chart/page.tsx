@@ -22,9 +22,9 @@ export default function SizeChartPage() {
           orders.
         </p>
 
-        <div className="mt-10 overflow-x-auto border border-[#E8D0DA] bg-white">
+        <div className="mt-10 overflow-x-auto border border-line bg-white">
           <table className="w-full min-w-[560px] text-left text-sm">
-            <thead className="bg-[#A02C68] text-white">
+            <thead className="bg-brand text-white">
               <tr>
                 <th className="px-4 py-3 font-semibold">Size</th>
                 <th className="px-4 py-3 font-semibold">Age</th>
@@ -36,7 +36,7 @@ export default function SizeChartPage() {
               {sizeRows.map((row, i) => (
                 <tr
                   key={row.size}
-                  className={i % 2 === 0 ? "bg-white" : "bg-[#FFF8F5]"}
+                  className={i % 2 === 0 ? "bg-white" : "bg-cream"}
                 >
                   <td className="px-4 py-3 font-medium text-gray-900">
                     {row.size}
@@ -52,7 +52,7 @@ export default function SizeChartPage() {
 
         <p className="mt-6 text-sm text-gray-500">
           Prefer a perfect fit?{" "}
-          <Link href="/contact" className="font-semibold text-[#A02C68]">
+          <Link href="/contact" className="font-semibold text-brand">
             Contact us
           </Link>{" "}
           with chest, waist, and height.
@@ -60,7 +60,7 @@ export default function SizeChartPage() {
 
         <StoreWhatsAppAnchor
           rest="I need help choosing a size."
-          className="mt-8 inline-flex bg-[#A02C68] px-8 py-3.5 text-sm font-semibold text-white hover:bg-[#8B235A]"
+          className="mt-8 inline-flex bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark"
         >
           Ask for size help
         </StoreWhatsAppAnchor>

@@ -51,7 +51,7 @@ export default function ProductDetail({
 
       <div>
         {categoryName ? (
-          <p className="text-sm font-semibold tracking-wide text-[#A02C68] uppercase">
+          <p className="text-sm font-semibold tracking-wide text-brand uppercase">
             {categoryName}
           </p>
         ) : null}
@@ -62,7 +62,7 @@ export default function ProductDetail({
           {product.description}
         </p>
 
-        <dl className="mt-8 space-y-3 border-t border-[#E8D0DA] pt-6 text-sm">
+        <dl className="mt-8 space-y-3 border-t border-line pt-6 text-sm">
           {product.fabric ? (
             <div className="flex gap-3">
               <dt className="w-24 shrink-0 font-semibold text-gray-900">

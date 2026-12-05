@@ -15,7 +15,7 @@ export default function ContactStrip() {
   );
 
   return (
-    <section className="bg-[#A02C68] py-14 text-white md:py-16">
+    <section className="bg-brand py-14 text-white md:py-16">
       <Container className="flex flex-col items-center text-center">
         <h2 className="font-[family-name:var(--font-display)] text-3xl md:text-4xl">
           {profile.questionTitle}
@@ -29,7 +29,7 @@ export default function ContactStrip() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-8 inline-flex bg-white px-8 py-3.5 text-sm font-semibold text-[#A02C68] transition hover:bg-[#FFF8F5]"
+          className="mt-8 inline-flex bg-white px-8 py-3.5 text-sm font-semibold text-brand transition hover:bg-cream"
         >
           {profile.questionCta}
         </a>

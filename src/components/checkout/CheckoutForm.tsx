@@ -219,7 +219,7 @@ export default function CheckoutForm() {
             contact: payloadCustomer.phone,
           },
           notes: { orderId: placed.id },
-          theme: { color: "#A02C68" },
+          theme: { color: profile.brandColor },
           handler: (response) => {
             void (async () => {
               try {
@@ -281,7 +281,7 @@ export default function CheckoutForm() {
         <p className="text-gray-600">Your bag is empty.</p>
         <Link
           href="/shop"
-          className="mt-5 inline-flex bg-[#A02C68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#8B235A]"
+          className="mt-5 inline-flex bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
         >
           Shop collection
         </Link>
@@ -390,7 +390,7 @@ export default function CheckoutForm() {
           <h2 className="font-[family-name:var(--font-display)] text-2xl text-gray-900">
             Payment
           </h2>
-          <div className="mt-5 border border-[#A02C68] bg-[#FBF0F4] p-4">
+          <div className="mt-5 border border-brand bg-blush-soft p-4">
             <span className="block font-semibold text-gray-900">Pay online</span>
             <span className="mt-1 block text-sm text-gray-600">
               UPI, cards, netbanking, and wallets via Razorpay.
@@ -401,7 +401,7 @@ export default function CheckoutForm() {
         <section>
           <Field label="Order note (optional)">
             <textarea
-              className="min-h-24 w-full border border-[#E8D0DA] bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-[#A02C68]"
+              className="min-h-24 w-full border border-line bg-white px-3 py-2 text-sm text-gray-900 outline-none transition focus:border-brand"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Delivery date, gift note, or sizing help"
@@ -410,14 +410,14 @@ export default function CheckoutForm() {
         </section>
       </div>
 
-      <aside className="border border-[#E8D0DA] bg-white p-5 lg:sticky lg:top-28">
+      <aside className="border border-line bg-white p-5 lg:sticky lg:top-28">
         <h2 className="font-[family-name:var(--font-display)] text-2xl text-gray-900">
           Order summary
         </h2>
         <div className="mt-2 max-h-[22rem] overflow-y-auto">
           <CartLineItems compact />
         </div>
-        <div className="mt-4 border-t border-[#E8D0DA] pt-4">
+        <div className="mt-4 border-t border-line pt-4">
           <label className="block text-sm font-semibold text-gray-900">
             Have a coupon?
           </label>
@@ -439,13 +439,13 @@ export default function CheckoutForm() {
               type="button"
               disabled={couponBusy || submitting}
               onClick={() => void handleApplyCoupon()}
-              className="shrink-0 border border-[#A02C68] px-4 text-sm font-semibold text-[#A02C68] transition hover:bg-[#FBF0F4] disabled:opacity-60"
+              className="shrink-0 border border-brand px-4 text-sm font-semibold text-brand transition hover:bg-blush-soft disabled:opacity-60"
             >
               {couponBusy ? "…" : "Apply"}
             </button>
           </div>
           {applied ? (
-            <p className="mt-2 text-xs text-[#A02C68]">
+            <p className="mt-2 text-xs text-brand">
               {applied.code} applied · {formatPrice(applied.discount)} off
               <button
                 type="button"
@@ -495,7 +495,7 @@ export default function CheckoutForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-5 inline-flex w-full items-center justify-center bg-[#A02C68] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#8B235A] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-5 inline-flex w-full items-center justify-center bg-brand px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? "Please wait…" : payLabel}
         </button>

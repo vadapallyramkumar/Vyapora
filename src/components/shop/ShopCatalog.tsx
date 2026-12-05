@@ -104,7 +104,7 @@ export default function ShopCatalog() {
           </div>
 
           {products.length > 0 ? (
-            <div className="mt-16 overflow-hidden bg-[#F5E6EC]">
+            <div className="mt-16 overflow-hidden bg-blush">
               <div className="grid md:grid-cols-2">
                 <div className="relative min-h-[240px] md:min-h-[320px]">
                   <Image
@@ -124,7 +124,7 @@ export default function ShopCatalog() {
                   ) : null}
                   <Link
                     href="/contact"
-                    className="mt-6 inline-flex w-fit bg-[#A02C68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#8B235A]"
+                    className="mt-6 inline-flex w-fit bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
                   >
                     {profile.shopHelpCta}
                   </Link>
@@ -137,7 +137,7 @@ export default function ShopCatalog() {
         <>
           <Link
             href="/shop"
-            className="mb-8 inline-flex text-sm font-semibold text-[#A02C68] transition hover:text-[#8B235A]"
+            className="mb-8 inline-flex text-sm font-semibold text-brand transition hover:text-brand-dark"
           >
             ← All categories
           </Link>
@@ -147,7 +147,7 @@ export default function ShopCatalog() {
               <p className="text-gray-600">No products in this collection yet.</p>
               <Link
                 href="/shop"
-                className="mt-4 inline-block font-semibold text-[#A02C68]"
+                className="mt-4 inline-block font-semibold text-brand"
               >
                 All categories
               </Link>

@@ -22,7 +22,7 @@ export default function AnnouncementBar() {
 
   if (loading) {
     return (
-      <div className="bg-[#A02C68]">
+      <div className="bg-brand">
         <div className="mx-auto flex h-10 max-w-7xl items-center justify-center px-4">
           <Skeleton className="h-3 w-64 rounded-full bg-white/25" />
         </div>
@@ -34,7 +34,7 @@ export default function AnnouncementBar() {
   if (!text) return null;
 
   return (
-    <div className="bg-[#A02C68] text-white">
+    <div className="bg-brand text-white">
       <div className="mx-auto flex h-10 max-w-7xl items-center justify-center px-4 text-center text-sm font-medium">
         <p key={messages[index]?.id ?? index} className="transition-opacity duration-500">
           {text}

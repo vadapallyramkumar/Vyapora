@@ -31,11 +31,11 @@ export default function CartPageClient() {
         </p>
 
         {items.length === 0 ? (
-          <div className="mt-12 border border-[#E8D0DA] bg-white px-6 py-16 text-center">
+          <div className="mt-12 border border-line bg-white px-6 py-16 text-center">
             <p className="text-gray-600">Your bag is empty.</p>
             <Link
               href="/shop"
-              className="mt-5 inline-flex bg-[#A02C68] px-6 py-3 text-sm font-semibold text-white hover:bg-[#8B235A]"
+              className="mt-5 inline-flex bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
             >
               Shop collection
             </Link>
@@ -43,9 +43,9 @@ export default function CartPageClient() {
         ) : (
           <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <CartLineItems />
-            <aside className="h-fit border border-[#E8D0DA] bg-white p-5 lg:sticky lg:top-28">
+            <aside className="h-fit border border-line bg-white p-5 lg:sticky lg:top-28">
               {totals.shipping === 0 ? (
-                <p className="text-xs text-[#A02C68]">
+                <p className="text-xs text-brand">
                   Free shipping unlocked on this order.
                 </p>
               ) : (
@@ -74,7 +74,7 @@ export default function CartPageClient() {
               </dl>
               <Link
                 href="/checkout"
-                className="mt-5 inline-flex w-full items-center justify-center bg-[#A02C68] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#8B235A]"
+                className="mt-5 inline-flex w-full items-center justify-center bg-brand px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark"
               >
                 Checkout
               </Link>

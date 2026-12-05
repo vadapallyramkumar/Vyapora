@@ -61,7 +61,7 @@ function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
-            className="absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-sm text-gray-500 transition hover:bg-[#F5E6EC] hover:text-[#A02C68]"
+            className="absolute top-3 right-3 inline-flex size-8 items-center justify-center rounded-sm text-gray-500 transition hover:bg-blush hover:text-brand"
           >
             <XIcon className="size-4" />
             <span className="sr-only">Close</span>

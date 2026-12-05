@@ -28,6 +28,13 @@ export type StoreProfile = {
   instagramUrl: string;
   email: string;
   whatsappGreeting: string;
+  brandColor: string;
+  brandColorDark: string;
+  backgroundColor: string;
+  accentColor: string;
+  accentSoftColor: string;
+  borderColor: string;
+  inkColor: string;
 };
 
 export const defaultStoreProfile: StoreProfile = {
@@ -63,7 +70,36 @@ export const defaultStoreProfile: StoreProfile = {
   instagramUrl: "https://www.instagram.com/babypleats",
   email: "hello@babypleats.com",
   whatsappGreeting: "Hi Baby Pleats!",
+  brandColor: "#A02C68",
+  brandColorDark: "#8B235A",
+  backgroundColor: "#FFF8F5",
+  accentColor: "#F5E6EC",
+  accentSoftColor: "#FBF0F4",
+  borderColor: "#E8D0DA",
+  inkColor: "#7A1B30",
 };
+
+const STORE_COLOR_VARS = {
+  brandColor: "--color-brand",
+  brandColorDark: "--color-brand-dark",
+  backgroundColor: "--color-cream",
+  accentColor: "--color-blush",
+  accentSoftColor: "--color-blush-soft",
+  borderColor: "--color-line",
+  inkColor: "--color-ink",
+} as const;
+
+export function applyStoreColors(profile: StoreProfile) {
+  const root = document.documentElement;
+  (Object.keys(STORE_COLOR_VARS) as (keyof typeof STORE_COLOR_VARS)[]).forEach(
+    (key) => {
+      const value = profile[key];
+      if (/^#[0-9A-Fa-f]{6}$/.test(value)) {
+        root.style.setProperty(STORE_COLOR_VARS[key], value);
+      }
+    }
+  );
+}
 
 export function storeLogoSrc(profile: StoreProfile): string {
   const logo = profile.logoUrl.trim();

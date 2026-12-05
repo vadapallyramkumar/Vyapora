@@ -24,17 +24,17 @@ export default function FaqPage() {
           {faqs.map((item) => (
             <details
               key={item.question}
-              className="group border border-[#E8D0DA] bg-white open:bg-[#FFF8F5]"
+              className="group border border-line bg-white open:bg-cream"
             >
               <summary className="cursor-pointer list-none px-5 py-4 font-semibold text-gray-900 marker:content-none [&::-webkit-details-marker]:hidden">
                 <span className="flex items-center justify-between gap-4">
                   {item.question}
-                  <span className="text-[#A02C68] transition group-open:rotate-45">
+                  <span className="text-brand transition group-open:rotate-45">
                     +
                   </span>
                 </span>
               </summary>
-              <p className="border-t border-[#E8D0DA] px-5 py-4 text-sm leading-relaxed text-gray-600">
+              <p className="border-t border-line px-5 py-4 text-sm leading-relaxed text-gray-600">
                 {item.answer}
               </p>
             </details>
@@ -43,7 +43,7 @@ export default function FaqPage() {
 
         <StoreWhatsAppAnchor
           rest="I have a question."
-          className="mt-12 inline-flex bg-[#A02C68] px-8 py-3.5 text-sm font-semibold text-white hover:bg-[#8B235A]"
+          className="mt-12 inline-flex bg-brand px-8 py-3.5 text-sm font-semibold text-white hover:bg-brand-dark"
         >
           Ask on WhatsApp
         </StoreWhatsAppAnchor>

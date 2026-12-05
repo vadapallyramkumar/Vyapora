@@ -38,14 +38,14 @@ export default function MobileMenu() {
 
       <SheetContent
         side="left"
-        className="w-[min(20rem,85vw)] gap-0 border-[#E8D0DA] bg-[#FFF8F5] p-0 shadow-2xl"
+        className="w-[min(20rem,85vw)] gap-0 border-line bg-cream p-0 shadow-2xl"
       >
         <SheetTitle className="sr-only">Navigation</SheetTitle>
 
-        <div className="flex h-20 items-center gap-3 border-b border-[#E8D0DA] px-5">
+        <div className="flex h-20 items-center gap-3 border-b border-line px-5">
           <StoreLogo size={44} className="rounded-full object-cover" />
           <div>
-            <p className="font-[family-name:var(--font-display)] text-lg leading-tight text-[#A02C68]">
+            <p className="font-[family-name:var(--font-display)] text-lg leading-tight text-brand">
               {profile.name}
             </p>
             <p className="text-[11px] tracking-wide text-gray-500 uppercase">
@@ -72,8 +72,8 @@ export default function MobileMenu() {
                 onClick={() => setOpen(false)}
                 className={`relative rounded-sm px-4 py-3 text-base transition ${
                   active
-                    ? "bg-[#F5E6EC] font-semibold text-[#A02C68]"
-                    : "font-medium text-gray-700 hover:bg-[#FBF0F4] hover:text-[#A02C68]"
+                    ? "bg-blush font-semibold text-brand"
+                    : "font-medium text-gray-700 hover:bg-blush-soft hover:text-brand"
                 }`}
               >
                 {item.name}
@@ -82,11 +82,11 @@ export default function MobileMenu() {
           })}
         </nav>
 
-        <div className="mt-auto border-t border-[#E8D0DA] p-5">
+        <div className="mt-auto border-t border-line p-5">
           <Link
             href="/shop"
             onClick={() => setOpen(false)}
-            className="inline-flex w-full items-center justify-center bg-[#A02C68] px-5 py-3 text-sm font-semibold text-white hover:bg-[#8B235A]"
+            className="inline-flex w-full items-center justify-center bg-brand px-5 py-3 text-sm font-semibold text-white hover:bg-brand-dark"
           >
             Shop collection
           </Link>

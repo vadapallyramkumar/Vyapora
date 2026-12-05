@@ -38,7 +38,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#FFF8F5] font-[family-name:var(--font-sans)] text-gray-800">
+      <body className="flex min-h-full flex-col bg-cream font-[family-name:var(--font-sans)] text-gray-800">
         <Script id="legacy-product-path" strategy="beforeInteractive">
           {`(function () {
   var base = ${JSON.stringify(process.env.NEXT_PUBLIC_BASE_PATH ?? "")};

@@ -29,8 +29,8 @@ export default function Navbar() {
             href={item.href}
             className={`text-sm font-semibold transition-colors ${
               active
-                ? "text-[#A02C68]"
-                : "text-gray-700 hover:text-[#A02C68]"
+                ? "text-brand"
+                : "text-gray-700 hover:text-brand"
             }`}
           >
             {item.name}

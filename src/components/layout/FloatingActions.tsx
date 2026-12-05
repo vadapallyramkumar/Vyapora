@@ -55,7 +55,7 @@ export default function FloatingActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Follow on Instagram"
-        className="flex size-12 items-center justify-center rounded-full bg-[#A02C68] text-white shadow-lg transition hover:scale-105 hover:bg-[#8B235A]"
+        className="flex size-12 items-center justify-center rounded-full bg-brand text-white shadow-lg transition hover:scale-105 hover:bg-brand-dark"
       >
         <InstagramIcon className="size-5" />
       </Link>
