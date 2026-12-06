@@ -11,9 +11,15 @@ import CategoryCard, {
 } from "@/components/shop/CategoryCard";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useStoreProfile } from "@/components/store/store-context";
-import { productMatchesCategory } from "@/lib/api/catalog";
+import {
+  buildCategoryBreadcrumbs,
+  getChildCategories,
+  getRootCategories,
+  productMatchesCategory,
+} from "@/lib/api/catalog";
 import { useCategories, useProducts } from "@/hooks/use-catalog";
 import { assetPath } from "@/lib/paths";
+import type { Category } from "@/lib/api/types";
 
 function ShopCatalogSkeleton() {
   return (
@@ -35,6 +41,60 @@ function ShopCatalogSkeleton() {
   );
 }
 
+function CategoryGrid({ categories }: { categories: Category[] }) {
+  return (
+    <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+      {categories.map((category) => (
+        <CategoryCard
+          key={category.slug}
+          href={`/shop?category=${category.slug}`}
+          image={category.image}
+          label={category.name}
+          badge={CATEGORY_BADGE_BY_SLUG[category.slug] ?? category.name}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CatalogBreadcrumbs({
+  trail,
+}: {
+  trail: Category[];
+}) {
+  return (
+    <nav
+      aria-label="Category breadcrumb"
+      className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-gray-500"
+    >
+      <Link
+        href="/shop"
+        className="font-medium text-brand transition hover:text-brand-dark"
+      >
+        Shop
+      </Link>
+      {trail.map((crumb, index) => {
+        const isLast = index === trail.length - 1;
+        return (
+          <span key={crumb.id} className="inline-flex items-center gap-2">
+            <span aria-hidden>/</span>
+            {isLast ? (
+              <span className="text-gray-800">{crumb.name}</span>
+            ) : (
+              <Link
+                href={`/shop?category=${crumb.slug}`}
+                className="font-medium text-brand transition hover:text-brand-dark"
+              >
+                {crumb.name}
+              </Link>
+            )}
+          </span>
+        );
+      })}
+    </nav>
+  );
+}
+
 export default function ShopCatalog() {
   const profile = useStoreProfile();
   const { data: categories, loading: categoriesLoading } = useCategories();
@@ -49,18 +109,41 @@ export default function ShopCatalog() {
   const activeCategory = categories.find((c) => c.slug === categorySlug);
   const isBrowseMode = !categorySlug && sort !== "new";
 
+  const rootCategories = useMemo(
+    () => getRootCategories(categories),
+    [categories]
+  );
+
+  const childCategories = useMemo(() => {
+    if (!activeCategory || activeCategory.filter) return [];
+    return getChildCategories(categories, activeCategory.id);
+  }, [activeCategory, categories]);
+
+  const breadcrumbs = useMemo(() => {
+    if (!activeCategory) return [];
+    return buildCategoryBreadcrumbs(categories, activeCategory);
+  }, [activeCategory, categories]);
+
+  const parentHref = useMemo(() => {
+    if (!activeCategory?.parentId) return "/shop";
+    const parent = categories.find((c) => c.id === activeCategory.parentId);
+    return parent ? `/shop?category=${parent.slug}` : "/shop";
+  }, [activeCategory, categories]);
+
   const items = useMemo(() => {
     let list = products;
     if (sort === "new") {
       list = list.filter((p) => p.newArrival);
     }
     if (activeCategory) {
-      list = list.filter((p) => productMatchesCategory(p, activeCategory));
+      list = list.filter((p) =>
+        productMatchesCategory(p, activeCategory, categories)
+      );
     } else if (categorySlug) {
       list = list.filter((p) => p.category === categorySlug);
     }
     return list;
-  }, [products, sort, activeCategory, categorySlug]);
+  }, [products, sort, activeCategory, categorySlug, categories]);
 
   const title =
     sort === "new"
@@ -69,11 +152,15 @@ export default function ShopCatalog() {
         ? activeCategory.name
         : "All Categories";
 
+  const showSubcategoryGrid = Boolean(
+    activeCategory && !activeCategory.filter && childCategories.length > 0
+  );
+
   if (loading) {
     return <ShopCatalogSkeleton />;
   }
 
-  if (isBrowseMode && categories.length === 0) {
+  if (isBrowseMode && rootCategories.length === 0) {
     return (
       <div className="py-20 text-center">
         <p className="text-gray-600">No collections available right now.</p>
@@ -91,17 +178,7 @@ export default function ShopCatalog() {
 
       {isBrowseMode ? (
         <>
-          <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
-            {categories.map((category) => (
-              <CategoryCard
-                key={category.slug}
-                href={`/shop?category=${category.slug}`}
-                image={category.image}
-                label={category.name}
-                badge={CATEGORY_BADGE_BY_SLUG[category.slug] ?? category.name}
-              />
-            ))}
-          </div>
+          <CategoryGrid categories={rootCategories} />
 
           {products.length > 0 ? (
             <div className="mt-16 overflow-hidden bg-blush">
@@ -135,14 +212,27 @@ export default function ShopCatalog() {
         </>
       ) : (
         <>
+          {activeCategory ? (
+            <CatalogBreadcrumbs trail={breadcrumbs} />
+          ) : null}
+
           <Link
-            href="/shop"
+            href={parentHref}
             className="mb-8 inline-flex text-sm font-semibold text-brand transition hover:text-brand-dark"
           >
-            ← All categories
+            ← {activeCategory?.parentId ? "Back" : "All categories"}
           </Link>
 
-          {items.length === 0 ? (
+          {showSubcategoryGrid ? (
+            <div className="mb-12">
+              <h2 className="mb-5 text-lg font-semibold text-gray-900">
+                Shop by type
+              </h2>
+              <CategoryGrid categories={childCategories} />
+            </div>
+          ) : null}
+
+          {items.length === 0 && !showSubcategoryGrid ? (
             <div className="py-20 text-center">
               <p className="text-gray-600">No products in this collection yet.</p>
               <Link
@@ -152,13 +242,20 @@ export default function ShopCatalog() {
                 All categories
               </Link>
             </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
-              {items.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
-          )}
+          ) : items.length > 0 ? (
+            <>
+              {showSubcategoryGrid ? (
+                <h2 className="mb-5 text-lg font-semibold text-gray-900">
+                  All products
+                </h2>
+              ) : null}
+              <div className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-4 sm:gap-y-6 md:grid-cols-3 md:gap-x-5 lg:grid-cols-4">
+                {items.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
+            </>
+          ) : null}
         </>
       )}
     </>

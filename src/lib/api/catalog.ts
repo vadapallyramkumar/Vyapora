@@ -87,13 +87,82 @@ export async function getRelatedProducts(
   return data.filter((p) => p.slug !== slug).slice(0, limit);
 }
 
-export function productMatchesCategory(product: Product, category: Category) {
+/** Collect descendant category ids under `rootId` (not including root). */
+export function collectDescendantIds(
+  categories: Category[],
+  rootId: string
+): string[] {
+  const byParent = new Map<string | null | undefined, Category[]>();
+  for (const category of categories) {
+    const key = category.parentId ?? null;
+    const list = byParent.get(key) ?? [];
+    list.push(category);
+    byParent.set(key, list);
+  }
+
+  const result: string[] = [];
+  const stack = [...(byParent.get(rootId) ?? [])];
+  while (stack.length) {
+    const next = stack.pop()!;
+    result.push(next.id);
+    const children = byParent.get(next.id);
+    if (children?.length) stack.push(...children);
+  }
+  return result;
+}
+
+export function getChildCategories(
+  categories: Category[],
+  parentId: string
+): Category[] {
+  return categories
+    .filter((c) => (c.parentId ?? null) === parentId)
+    .slice()
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getRootCategories(categories: Category[]): Category[] {
+  return categories.filter((c) => !c.parentId);
+}
+
+export function buildCategoryBreadcrumbs(
+  categories: Category[],
+  category: Category
+): Category[] {
+  const byId = new Map(categories.map((c) => [c.id, c]));
+  const trail: Category[] = [category];
+  let current: Category | undefined = category;
+  const seen = new Set<string>([category.id]);
+
+  while (current?.parentId) {
+    const parent = byId.get(current.parentId);
+    if (!parent || seen.has(parent.id)) break;
+    trail.unshift(parent);
+    seen.add(parent.id);
+    current = parent;
+  }
+  return trail;
+}
+
+export function productMatchesCategory(
+  product: Product,
+  category: Category,
+  allCategories: Category[] = []
+) {
   if (category.filter === "budgetFriendly")
     return Boolean(product.budgetFriendly);
   if (category.filter === "readyToDispatch")
     return Boolean(product.readyToDispatch);
   if (category.filter === "bestseller") return Boolean(product.bestseller);
-  return product.category === category.slug;
+
+  const descendants = collectDescendantIds(allCategories, category.id);
+  const matchIds = new Set<string>([category.id, category.slug, ...descendants]);
+  for (const descendantId of descendants) {
+    const child = allCategories.find((c) => c.id === descendantId);
+    if (child) matchIds.add(child.slug);
+  }
+
+  return matchIds.has(product.category);
 }
 
 export { API_BASE } from "./base";

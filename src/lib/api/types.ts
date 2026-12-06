@@ -55,6 +55,8 @@ export type ApiCategory = {
   description: string;
   sortOrder: number;
   isActive: boolean;
+  parentId?: string | null;
+  filter?: string;
 };
 
 export type CategoryFilter =
@@ -63,10 +65,12 @@ export type CategoryFilter =
   | "bestseller";
 
 export type Category = {
+  id: string;
   slug: string;
   name: string;
   image: string;
   description: string;
+  parentId?: string | null;
   filter?: CategoryFilter;
 };
 

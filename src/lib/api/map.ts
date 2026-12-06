@@ -7,12 +7,21 @@ const FILTER_BY_SLUG: Record<string, Category["filter"]> = {
 };
 
 export function mapCategory(c: ApiCategory): Category {
+  const filterFromApi =
+    c.filter === "budgetFriendly" ||
+    c.filter === "readyToDispatch" ||
+    c.filter === "bestseller"
+      ? c.filter
+      : undefined;
+
   return {
+    id: c.id,
     slug: c.slug,
     name: c.name,
     image: c.image,
     description: c.description,
-    filter: FILTER_BY_SLUG[c.slug],
+    parentId: c.parentId ?? null,
+    filter: filterFromApi ?? FILTER_BY_SLUG[c.slug],
   };
 }
 
