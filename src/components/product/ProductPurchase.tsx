@@ -4,11 +4,12 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  findVariantByOptions,
   formatPrice,
-  getUniqueColors,
-  getUniqueSizes,
-  getVariant,
+  getOptionDefs,
+  isColourOption,
   type Product,
+  type VariantOptions,
 } from "@/lib/product-utils";
 import { toCartItem } from "@/lib/cart";
 import { useCart } from "@/components/cart/cart-context";
@@ -17,10 +18,8 @@ import DeliveryEstimator from "@/components/delivery/DeliveryEstimator";
 
 type ProductPurchaseProps = {
   product: Product;
-  color: string;
-  size: string;
-  onColorChange: (color: string) => void;
-  onSizeChange: (size: string) => void;
+  selected: VariantOptions;
+  onOptionChange: (name: string, value: string) => void;
 };
 
 const chipBase =
@@ -31,22 +30,20 @@ const chipActive = "bg-brand text-white";
 
 export default function ProductPurchase({
   product,
-  color,
-  size,
-  onColorChange,
-  onSizeChange,
+  selected,
+  onOptionChange,
 }: ProductPurchaseProps) {
   const router = useRouter();
   const { addItem } = useCart();
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
 
-  const colors = getUniqueColors(product);
-  const sizes = getUniqueSizes(product);
+  const optionDefs = getOptionDefs(product);
+  const showSizeChart = optionDefs.some((o) => o.name.toLowerCase() === "size");
 
   const variant = useMemo(
-    () => getVariant(product, size, color),
-    [product, size, color]
+    () => findVariantByOptions(product, selected),
+    [product, selected]
   );
 
   const inStock = (variant?.stock ?? 0) > 0;
@@ -63,6 +60,11 @@ export default function ProductPurchase({
     if (!variant || !inStock) return;
     addItem(toCartItem(product, variant, qty), { open: false });
     router.push("/checkout");
+  }
+
+  function isValueAvailable(optionName: string, value: string) {
+    const trial = { ...selected, [optionName]: value };
+    return Boolean(findVariantByOptions(product, trial));
   }
 
   return (
@@ -91,55 +93,33 @@ export default function ProductPurchase({
         ) : null}
       </div>
 
-      {colors.length > 0 ? (
-        <fieldset>
+      {optionDefs.map((option) => (
+        <fieldset key={option.name}>
           <legend className="mb-2 text-sm font-semibold text-gray-900">
-            Colour
+            {isColourOption(option.name) ? "Colour" : option.name}
           </legend>
           <div className="flex flex-wrap gap-2">
-            {colors.map((c) => (
-              <button
-                key={c}
-                type="button"
-                onClick={() => {
-                  onColorChange(c);
-                  setQty(1);
-                }}
-                className={`${chipBase} ${color === c ? chipActive : chipIdle}`}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        </fieldset>
-      ) : null}
-
-      {sizes.length > 0 ? (
-        <fieldset>
-          <legend className="mb-2 text-sm font-semibold text-gray-900">
-            Size
-          </legend>
-          <div className="flex flex-wrap gap-2">
-            {sizes.map((s) => {
-              const match = getVariant(product, s, color);
+            {option.values.map((value) => {
+              const available = isValueAvailable(option.name, value);
+              const active = selected[option.name] === value && available;
               return (
                 <button
-                  key={s}
+                  key={value}
                   type="button"
-                  disabled={!match}
+                  disabled={!available}
                   onClick={() => {
-                    onSizeChange(s);
+                    onOptionChange(option.name, value);
                     setQty(1);
                   }}
-                  className={`${chipBase} ${size === s && match ? chipActive : chipIdle}`}
+                  className={`${chipBase} ${active ? chipActive : chipIdle}`}
                 >
-                  {s}
+                  {value}
                 </button>
               );
             })}
           </div>
         </fieldset>
-      ) : null}
+      ))}
 
       <DeliveryEstimator />
 
@@ -177,12 +157,14 @@ export default function ProductPurchase({
             Out of stock
           </span>
         )}
-        <Link
-          href="/size-chart"
-          className="inline-flex border border-line px-8 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-brand hover:text-brand"
-        >
-          Size Chart
-        </Link>
+        {showSizeChart ? (
+          <Link
+            href="/size-chart"
+            className="inline-flex border border-line px-8 py-3.5 text-sm font-semibold text-gray-700 transition hover:border-brand hover:text-brand"
+          >
+            Size Chart
+          </Link>
+        ) : null}
       </div>
     </div>
   );

@@ -1,6 +1,6 @@
 import { siteConfig } from "@/lib/site";
 import type { Product, ProductVariant } from "@/lib/api/types";
-import { getColorImages } from "@/lib/product-utils";
+import { formatVariantLabel, getColorImages } from "@/lib/product-utils";
 
 export const CART_STORAGE_KEY = "babypleats.cart.v1";
 export const LAST_ORDER_KEY = "babypleats.lastOrder.v1";
@@ -12,6 +12,8 @@ export type CartItem = {
   slug: string;
   size: string;
   color: string;
+  /** Display label for configured options (e.g. "Rose · 2Y" or "Gold · 16\"") */
+  optionsLabel?: string;
   unitPrice: number;
   qty: number;
   image: string;
@@ -44,7 +46,7 @@ export type LastOrder = {
   totals: CartTotals;
   items: Pick<
     CartItem,
-    "productName" | "size" | "color" | "qty" | "unitPrice"
+    "productName" | "size" | "color" | "qty" | "unitPrice" | "optionsLabel"
   >[];
   /** Backend-calculated range; omit/null for older receipts. */
   estimatedDelivery?: OrderEstimatedDelivery | null;
@@ -79,7 +81,10 @@ export function toCartItem(
   variant: ProductVariant,
   qty = 1
 ): CartItem {
-  const image = getColorImages(product, variant.color)[0] ?? product.image;
+  const image =
+    variant.image ||
+    getColorImages(product, variant.color)[0] ||
+    product.image;
   return {
     variantId: variant.id,
     productId: product.id,
@@ -87,6 +92,7 @@ export function toCartItem(
     slug: product.slug,
     size: variant.size,
     color: variant.color,
+    optionsLabel: formatVariantLabel(variant),
     unitPrice: variant.price,
     qty: Math.min(Math.max(1, qty), Math.max(1, variant.stock)),
     image,

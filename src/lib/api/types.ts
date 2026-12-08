@@ -4,11 +4,19 @@ export type ApiPrice = {
   currency: "INR";
 };
 
+export type VariantOptions = Record<string, string>;
+
+export type ApiProductOption = {
+  name: string;
+  values: string[];
+};
+
 export type ApiVariant = {
   id: string;
   sku: string;
-  size: string;
-  color: string;
+  options?: VariantOptions;
+  size?: string;
+  color?: string;
   price: ApiPrice;
   stock: number;
   isActive: boolean;
@@ -32,6 +40,8 @@ export type ApiProduct = {
   care: string[];
   images: string[];
   colorGalleries: ApiColorGallery[];
+  productType?: "simple" | "variable";
+  options?: ApiProductOption[];
   variants: ApiVariant[];
   priceFrom: ApiPrice;
   sizes: string[];
@@ -74,13 +84,21 @@ export type Category = {
   filter?: CategoryFilter;
 };
 
+export type ProductOptionDef = {
+  name: string;
+  values: string[];
+};
+
 export type ProductVariant = {
   id: string;
+  sku?: string;
+  options: VariantOptions;
   size: string;
   color: string;
   price: number;
   compareAt?: number;
   stock: number;
+  image?: string;
 };
 
 export type Product = {
@@ -96,6 +114,8 @@ export type Product = {
   description: string;
   fabric?: string;
   care?: string;
+  productType: "simple" | "variable";
+  options: ProductOptionDef[];
   colorImages: Record<string, string[]>;
   variants: ProductVariant[];
 };

@@ -83,7 +83,10 @@ export default function CheckoutSuccessClient() {
                   <div>
                     <p className="font-medium text-gray-900">{item.productName}</p>
                     <p className="text-gray-500">
-                      {item.color} · {item.size} · Qty {item.qty}
+                      {(item.optionsLabel ||
+                        [item.color, item.size].filter(Boolean).join(" · ") ||
+                        "Default")}{" "}
+                      · Qty {item.qty}
                     </p>
                   </div>
                   <p className="font-semibold text-gray-900">

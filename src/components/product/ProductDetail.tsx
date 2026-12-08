@@ -4,11 +4,12 @@ import { useMemo, useState } from "react";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductPurchase from "@/components/product/ProductPurchase";
 import {
+  findVariantByOptions,
   getColorImages,
-  getUniqueColors,
-  getUniqueSizes,
-  getVariant,
+  getOptionDefs,
+  getSelectedColour,
   type Product,
+  type VariantOptions,
 } from "@/lib/product-utils";
 
 type ProductDetailProps = {
@@ -16,37 +17,69 @@ type ProductDetailProps = {
   categoryName?: string;
 };
 
+function initialSelection(product: Product): VariantOptions {
+  const defs = getOptionDefs(product);
+  if (defs.length === 0) return {};
+
+  const selected: VariantOptions = {};
+  for (const def of defs) {
+    selected[def.name] = def.values[0] ?? "";
+  }
+
+  // Prefer a combination that actually exists
+  if (!findVariantByOptions(product, selected)) {
+    const first = product.variants[0];
+    if (first) {
+      for (const def of defs) {
+        selected[def.name] = first.options?.[def.name] ?? selected[def.name] ?? "";
+      }
+    }
+  }
+  return selected;
+}
+
 export default function ProductDetail({
   product,
   categoryName,
 }: ProductDetailProps) {
-  const colors = getUniqueColors(product);
-  const sizes = getUniqueSizes(product);
+  const [selected, setSelected] = useState<VariantOptions>(() =>
+    initialSelection(product)
+  );
 
-  const [color, setColor] = useState(colors[0] ?? "");
-  const [size, setSize] = useState(() => {
-    const first = sizes.find((s) => getVariant(product, s, colors[0] ?? ""));
-    return first ?? sizes[0] ?? "";
-  });
+  const colour = getSelectedColour(product, selected);
+  const selectedVariant = useMemo(
+    () => findVariantByOptions(product, selected),
+    [product, selected]
+  );
 
-  function selectColor(nextColor: string) {
-    setColor(nextColor);
-    if (!getVariant(product, size, nextColor)) {
-      const nextSize = sizes.find((s) => getVariant(product, s, nextColor));
-      if (nextSize) setSize(nextSize);
-    }
+  const gallery = useMemo(() => {
+    if (selectedVariant?.image) return [selectedVariant.image];
+    return getColorImages(product, colour);
+  }, [product, colour, selectedVariant]);
+
+  function updateOption(name: string, value: string) {
+    setSelected((prev) => {
+      const next = { ...prev, [name]: value };
+      if (findVariantByOptions(product, next)) return next;
+
+      // Keep other selections when possible; otherwise adopt first matching variant
+      const match = product.variants.find((v) => v.options?.[name] === value);
+      if (!match) return next;
+      const repaired = { ...next };
+      for (const def of getOptionDefs(product)) {
+        repaired[def.name] = match.options?.[def.name] ?? repaired[def.name] ?? "";
+      }
+      return repaired;
+    });
   }
 
-  const gallery = useMemo(
-    () => getColorImages(product, color),
-    [product, color]
-  );
+  const skuLabel = selectedVariant?.sku || product.id;
 
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
       <ProductGallery
         images={gallery}
-        alt={`${product.name} — ${color}`}
+        alt={colour ? `${product.name} — ${colour}` : product.name}
       />
 
       <div>
@@ -81,16 +114,14 @@ export default function ProductDetail({
           ) : null}
           <div className="flex gap-3">
             <dt className="w-24 shrink-0 font-semibold text-gray-900">SKU</dt>
-            <dd className="text-gray-600">{product.id}</dd>
+            <dd className="text-gray-600">{skuLabel}</dd>
           </div>
         </dl>
 
         <ProductPurchase
           product={product}
-          color={color}
-          size={size}
-          onColorChange={selectColor}
-          onSizeChange={setSize}
+          selected={selected}
+          onOptionChange={updateOption}
         />
       </div>
     </div>

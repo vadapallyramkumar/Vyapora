@@ -83,7 +83,9 @@ export function CartLineItems({ compact, onNavigate }: CartLineItemsProps) {
                   {item.productName}
                 </Link>
                 <p className="mt-1 text-xs text-gray-500">
-                  {item.color} · {item.size}
+                  {item.optionsLabel ||
+                    [item.color, item.size].filter(Boolean).join(" · ") ||
+                    "Default"}
                 </p>
                 <p className="mt-1 text-sm font-semibold text-brand">
                   {formatPrice(item.unitPrice)}
