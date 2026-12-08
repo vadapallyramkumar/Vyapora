@@ -11,6 +11,10 @@ import {
   type Product,
   type VariantOptions,
 } from "@/lib/product-utils";
+import {
+  discountPercentFromPrices,
+  shouldShowCompareAt,
+} from "@/lib/pricing";
 import { toCartItem } from "@/lib/cart";
 import { useCart } from "@/components/cart/cart-context";
 import { QtyStepper } from "@/components/cart/CartLineItems";
@@ -71,18 +75,31 @@ export default function ProductPurchase({
     <div className="mt-8 space-y-6">
       <div>
         {variant ? (
-          <p className="text-2xl font-medium text-brand">
-            {variant.compareAt && variant.compareAt > variant.price ? (
-              <>
-                <span className="mr-2 text-lg font-normal text-gray-400 line-through">
-                  {formatPrice(variant.compareAt)}
-                </span>
-                {formatPrice(variant.price)}
-              </>
-            ) : (
-              formatPrice(variant.price)
-            )}
-          </p>
+          <>
+            <p className="text-2xl font-medium text-brand">
+              {shouldShowCompareAt(variant.price, variant.compareAt) ? (
+                <>
+                  <span className="mr-2 text-lg font-normal text-gray-400 line-through">
+                    {formatPrice(variant.compareAt)}
+                  </span>
+                  {formatPrice(variant.price)}
+                </>
+              ) : (
+                formatPrice(variant.price)
+              )}
+            </p>
+            {(() => {
+              const discount = discountPercentFromPrices(
+                variant.price,
+                variant.compareAt
+              );
+              return discount != null ? (
+                <p className="mt-1 text-sm font-medium text-brand">
+                  {discount}% off
+                </p>
+              ) : null;
+            })()}
+          </>
         ) : (
           <p className="text-sm text-gray-500">
             This combination is not available.

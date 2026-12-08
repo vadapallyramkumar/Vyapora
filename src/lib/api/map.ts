@@ -64,7 +64,11 @@ export function mapProduct(p: ApiProduct): Product {
       color:
         options.Colour || options.Color || options.color || v.color || "",
       price: v.price.selling,
-      compareAt: v.price.original,
+      ...(v.price.original != null &&
+      Number.isFinite(v.price.original) &&
+      v.price.original > 0
+        ? { compareAt: v.price.original }
+        : {}),
       stock: v.stock,
       ...(v.image ? { image: v.image } : {}),
     };
