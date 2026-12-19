@@ -3,7 +3,7 @@ import CartPageClient from "@/components/cart/CartPageClient";
 
 export const metadata: Metadata = {
   title: "Bag",
-  description: "Review the pieces in your Baby Pleats bag.",
+  description: "Review the pieces in your Vyapora bag.",
 };
 
 export default function CartPage() {

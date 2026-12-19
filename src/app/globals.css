@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #a02c68;
-  --color-brand-dark: #8b235a;
-  --color-cream: #fff8f5;
-  --color-blush: #f5e6ec;
-  --color-blush-soft: #fbf0f4;
-  --color-line: #e8d0da;
-  --color-ink: #7a1b30;
+  --color-brand: #176b63;
+  --color-brand-dark: #10564f;
+  --color-cream: #fffcf7;
+  --color-blush: #f2f0e8;
+  --color-blush-soft: #eae6dc;
+  --color-line: #dedad0;
+  --color-ink: #292d2c;
 }
 
 :root {

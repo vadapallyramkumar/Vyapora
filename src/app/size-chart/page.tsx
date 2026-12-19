@@ -6,7 +6,7 @@ import { StoreWhatsAppAnchor } from "@/components/store/StoreBits";
 
 export const metadata: Metadata = {
   title: "Size Chart",
-  description: "Baby Pleats kids ethnic wear size guide.",
+  description: "Vyapora size guide.",
 };
 
 export default function SizeChartPage() {

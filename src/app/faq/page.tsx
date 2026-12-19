@@ -5,7 +5,7 @@ import { StoreWhatsAppAnchor } from "@/components/store/StoreBits";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Frequently asked questions about Baby Pleats orders and care.",
+  description: "Frequently asked questions about Vyapora orders and care.",
 };
 
 export default function FaqPage() {

@@ -156,6 +156,11 @@ export default function ShopCatalog() {
     activeCategory && !activeCategory.filter && childCategories.length > 0
   );
 
+  const shopBannerSrc =
+    rootCategories.find((category) => category.image)?.image ||
+    products.find((product) => product.image)?.image ||
+    "";
+
   if (loading) {
     return <ShopCatalogSkeleton />;
   }
@@ -182,16 +187,18 @@ export default function ShopCatalog() {
 
           {products.length > 0 ? (
             <div className="mt-16 overflow-hidden bg-blush">
-              <div className="grid md:grid-cols-2">
-                <div className="relative min-h-[240px] md:min-h-[320px]">
-                  <Image
-                    src={assetPath("/hero.png")}
-                    alt={`${profile.name} collection`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                </div>
+              <div className={`grid ${shopBannerSrc ? "md:grid-cols-2" : ""}`}>
+                {shopBannerSrc ? (
+                  <div className="relative min-h-[240px] md:min-h-[320px]">
+                    <Image
+                      src={assetPath(shopBannerSrc)}
+                      alt={`${profile.name} collection`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                  </div>
+                ) : null}
                 <div className="flex flex-col justify-center px-8 py-10 md:px-12">
                   <h2 className="font-[family-name:var(--font-display)] text-3xl text-gray-900">
                     {profile.shopHelpTitle}

@@ -3,11 +3,11 @@ import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
 import ShopCatalog from "@/components/shop/ShopCatalog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { defaultStoreProfile } from "@/lib/store-profile";
 
 export const metadata: Metadata = {
   title: "Shop",
-  description:
-    "Browse handmade pattu dresses and kids ethnic wear at Baby Pleats.",
+  description: `Browse products at ${defaultStoreProfile.name}.`,
 };
 
 function ShopPageFallback() {

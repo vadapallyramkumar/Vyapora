@@ -24,9 +24,21 @@ export function StoreLogo({
   priority?: boolean;
 }) {
   const profile = useStoreProfile();
+  const src = storeLogoSrc(profile);
+  if (!src) {
+    return (
+      <span
+        aria-label={profile.name}
+        className={`inline-flex items-center justify-center bg-brand text-sm font-semibold text-white ${className ?? ""}`}
+        style={{ width: size, height: size }}
+      >
+        {profile.name.trim().charAt(0).toUpperCase() || "V"}
+      </span>
+    );
+  }
   return (
     <Image
-      src={storeLogoSrc(profile)}
+      src={src}
       alt={profile.name}
       width={size}
       height={size}

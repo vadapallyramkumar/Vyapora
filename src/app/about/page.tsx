@@ -11,7 +11,7 @@ import { assetPath } from "@/lib/paths";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Baby Pleats — handmade kids ethnic wear crafted with love.",
+    "Learn about Vyapora — your world of shopping.",
 };
 
 export default function AboutPage() {

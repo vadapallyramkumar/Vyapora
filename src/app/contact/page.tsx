@@ -9,7 +9,7 @@ import {
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact Baby Pleats on WhatsApp, Instagram, or email.",
+  description: "Contact Vyapora on WhatsApp, Instagram, or email.",
 };
 
 export default function ContactPage() {

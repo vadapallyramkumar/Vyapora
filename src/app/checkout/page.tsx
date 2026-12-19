@@ -4,7 +4,7 @@ import CheckoutForm from "@/components/checkout/CheckoutForm";
 
 export const metadata: Metadata = {
   title: "Checkout",
-  description: "Pay securely for your Baby Pleats order.",
+  description: "Pay securely for your Vyapora order.",
 };
 
 export default function CheckoutPage() {

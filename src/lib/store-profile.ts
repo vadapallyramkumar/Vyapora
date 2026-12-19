@@ -1,5 +1,3 @@
-import { assetPath } from "@/lib/paths";
-
 export type StoreProfile = {
   logoUrl: string;
   name: string;
@@ -37,46 +35,50 @@ export type StoreProfile = {
   inkColor: string;
 };
 
+export const STORE_PROFILE_CACHE_KEY = "vyapora.storeProfile.v1";
+
 export const defaultStoreProfile: StoreProfile = {
-  logoUrl: "",
-  name: "Baby Pleats",
-  subtitle:
-    "Beautiful handmade kids' ethnic wear crafted with love for every special occasion.",
-  footerLine: "Handmade ethnic wear for little ones.",
-  browserTitle: "Handmade Kids Ethnic Wear",
-  collectionsTitle: "Browse Our Collections",
+  logoUrl:
+    "https://res.cloudinary.com/vl93urit/image/upload/v1796576126/babypleates/products/oa921gfkaqf7h0lmmtns.png",
+  name: "Vyapora",
+  subtitle: "Your World of Shopping",
+  footerLine: "Discover more. Shop better. Live better.",
+  browserTitle: "Everyday Shopping, Made Simple",
+  collectionsTitle: "Shop by Category",
   collectionsSubtitle:
-    "Explore handcrafted ethnic styles for every little celebration.",
-  collectionsCta: "View All",
-  bestSellersTitle: "Best Sellers",
+    "Explore a wide range of products, thoughtfully brought together for your everyday needs.",
+  collectionsCta: "Explore All Categories",
+  bestSellersTitle: "Trending & Best Sellers",
   bestSellersSubtitle:
-    "Our most-loved outfits — the ones families come back for.",
-  bestSellersCta: "View All Best Sellers",
-  instagramTitle: "Follow Us on Instagram",
-  instagramSubtitle: "Everyday moments and new drops at @babypleats",
-  instagramCta: "Visit Instagram",
-  questionTitle: "Have a Question?",
+    "Discover customer favourites and products everyone is loving right now.",
+  bestSellersCta: "Shop Best Sellers",
+  instagramTitle: "Follow Our Journey",
+  instagramSubtitle:
+    "Discover the latest arrivals, shopping inspiration, and updates from Vyapora.",
+  instagramCta: "Follow Us on Instagram",
+  questionTitle: "We're Here to Help!",
   questionBody:
-    "For custom outfits, bulk orders, or sizing help — message us on WhatsApp. We're happy to guide you.",
-  questionCta: "Message on WhatsApp",
-  shopSubtitle: "Handmade ethnic wear crafted for comfort and celebration.",
-  shopHelpTitle: "Need help choosing?",
+    "Have a question about a product, order, or delivery? Get in touch with our team. We're happy to help.",
+  questionCta: "Contact Us",
+  shopSubtitle:
+    "Explore our complete range of products across fashion, beauty, lifestyle, accessories, and more.",
+  shopHelpTitle: "Need Help Finding Something?",
   shopHelpBody:
-    "Tell us the occasion and age — we'll help you pick the right outfit.",
-  shopHelpCta: "Get in touch",
+    "Looking for a specific product or need assistance with your order? Our team is always happy to help you find what you're looking for.",
+  shopHelpCta: "Contact Us",
   whatsappNumber: "919121581387",
   whatsappDisplay: "+91 91215 81387",
-  instagramHandle: "@babypleats",
-  instagramUrl: "https://www.instagram.com/babypleats",
-  email: "hello@babypleats.com",
-  whatsappGreeting: "Hi Baby Pleats!",
-  brandColor: "#A02C68",
-  brandColorDark: "#8B235A",
-  backgroundColor: "#FFF8F5",
-  accentColor: "#F5E6EC",
-  accentSoftColor: "#FBF0F4",
-  borderColor: "#E8D0DA",
-  inkColor: "#7A1B30",
+  instagramHandle: "@Vyapora",
+  instagramUrl: "https://www.instagram.com/Vyapora",
+  email: "hello@vyapora.com",
+  whatsappGreeting: "Hello Vyapora!",
+  brandColor: "#176B63",
+  brandColorDark: "#10564F",
+  backgroundColor: "#FFFCF7",
+  accentColor: "#F2F0E8",
+  accentSoftColor: "#EAE6DC",
+  borderColor: "#DEDAD0",
+  inkColor: "#292D2C",
 };
 
 const STORE_COLOR_VARS = {
@@ -114,8 +116,30 @@ export function applyStoreColors(profile: StoreProfile) {
 }
 
 export function storeLogoSrc(profile: StoreProfile): string {
-  const logo = profile.logoUrl.trim();
-  return logo || assetPath("/Logo.jpg");
+  return profile.logoUrl.trim();
+}
+
+export function readCachedStoreProfile(): StoreProfile | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.localStorage.getItem(STORE_PROFILE_CACHE_KEY);
+    if (!raw) return null;
+    return mergeStoreProfile(JSON.parse(raw) as Partial<StoreProfile>);
+  } catch {
+    return null;
+  }
+}
+
+export function writeCachedStoreProfile(profile: StoreProfile) {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(
+      STORE_PROFILE_CACHE_KEY,
+      JSON.stringify(profile)
+    );
+  } catch {
+    // Ignore quota or private-mode failures.
+  }
 }
 
 export function joinGreeting(greeting: string, rest: string): string {

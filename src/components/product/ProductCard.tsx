@@ -40,13 +40,15 @@ export default function ProductCard({ product }: ProductCardProps) {
     >
       <Link href={productPath(product.slug)} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-blush">
-          <Image
-            src={assetPath(product.image)}
-            alt={product.name}
-            fill
-            sizes="(max-width: 768px) 50vw, 25vw"
-            className="object-cover transition duration-500 group-hover:scale-[1.04]"
-          />
+          {product.image ? (
+            <Image
+              src={assetPath(product.image)}
+              alt={product.name}
+              fill
+              sizes="(max-width: 768px) 50vw, 25vw"
+              className="object-cover transition duration-500 group-hover:scale-[1.04]"
+            />
+          ) : null}
           {badge ? (
             <span className="absolute left-3 top-3 rounded-md bg-ink px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-white md:text-[11px]">
               {badge}

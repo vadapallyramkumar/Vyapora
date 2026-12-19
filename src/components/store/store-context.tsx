@@ -12,7 +12,9 @@ import { fetchStoreProfile } from "@/lib/api/store";
 import {
   applyStoreColors,
   defaultStoreProfile,
+  readCachedStoreProfile,
   storeThemeCss,
+  writeCachedStoreProfile,
   type StoreProfile,
 } from "@/lib/store-profile";
 
@@ -45,9 +47,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    const cached = readCachedStoreProfile();
+    if (cached) {
+      applyStoreColors(cached);
+      setProfile(cached);
+    }
     fetchStoreProfile().then((next) => {
       if (!active) return;
       applyStoreColors(next);
+      writeCachedStoreProfile(next);
       setProfile(next);
     });
     return () => {

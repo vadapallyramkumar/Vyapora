@@ -93,7 +93,7 @@ export function mapProduct(p: ApiProduct): Product {
     slug: p.slug,
     name: p.name,
     category: p.categoryId,
-    image: p.images[0] ?? "/hero.png",
+    image: p.images[0] ?? "",
     bestseller: p.featured,
     newArrival: p.isNew,
     budgetFriendly: p.tags.includes("budget-friendly"),
