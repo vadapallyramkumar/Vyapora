@@ -9,31 +9,25 @@ import Navbar from "./Navbar";
 import MobileMenu from "./MobileMenu";
 import CartButton from "@/components/cart/CartButton";
 import { StoreLogo } from "@/components/store/StoreBits";
-import { useStoreProfile } from "@/components/store/store-context";
 
 export default function Header() {
-  const profile = useStoreProfile();
-
   return (
     <>
       <AnnouncementBar />
 
       <header className="sticky top-0 z-50 border-b border-line/80 bg-cream/95 backdrop-blur">
         <Container>
-          <div className="flex h-20 items-center justify-between">
+          <div className="flex h-[5.5rem] items-center justify-between sm:h-24">
             <div className="lg:hidden">
               <MobileMenu />
             </div>
 
-            <Link href="/" className="flex items-center gap-2">
+            <Link href="/" className="flex items-center">
               <StoreLogo
-                size={64}
+                size={192}
                 priority
-                className="rounded-full object-cover"
+                className="h-16 w-auto object-contain sm:h-20"
               />
-              <span className="hidden font-[family-name:var(--font-display)] text-xl text-brand sm:inline">
-                {profile.name}
-              </span>
             </Link>
 
             <Navbar />
