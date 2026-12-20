@@ -15,7 +15,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden items-center gap-7 lg:flex">
+    <nav className="hidden items-center gap-7 lg:flex lg:justify-self-center">
       {menu.map((item) => {
         const pathOnly = item.href.split("?")[0];
         const active =

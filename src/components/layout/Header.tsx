@@ -17,12 +17,15 @@ export default function Header() {
 
       <header className="sticky top-0 z-50 border-b border-line/80 bg-cream/95 backdrop-blur">
         <Container>
-          <div className="flex h-[5.5rem] items-center justify-between sm:h-24">
-            <div className="lg:hidden">
+          <div className="grid h-[5.5rem] grid-cols-[1fr_auto_1fr] items-center sm:h-24">
+            <div className="justify-self-start lg:hidden">
               <MobileMenu />
             </div>
 
-            <Link href="/" className="flex items-center">
+            <Link
+              href="/"
+              className="flex items-center justify-self-center lg:justify-self-start"
+            >
               <StoreLogo
                 size={192}
                 priority
@@ -32,7 +35,7 @@ export default function Header() {
 
             <Navbar />
 
-            <div className="flex items-center gap-4 sm:gap-5">
+            <div className="flex items-center gap-4 justify-self-end sm:gap-5">
               <Link
                 href="/shop"
                 aria-label="Search shop"
